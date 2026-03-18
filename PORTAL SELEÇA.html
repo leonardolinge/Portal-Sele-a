@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portal Seleça - Tudo sobre a seleção brasileira</title>
+
+<style>
+:root{
+  --ge-green:#06aa48;
+  --ge-dark:#00823a;
+  --ge-yellow:#ffdf00;
+  --text:#222;
+  --muted:#6b6b6b;
+  --bg:#f3f5f7;
+  --card:#ffffff;
+  --border:#e6e6e6;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* HEADER */
+header{
+  background:var(--ge-green);
+  color:white;
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+nav a{
+  color:white;
+  margin-left:18px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* HERO */
+.hero{
+  background:white;
+  border-bottom:1px solid var(--border);
+  padding:30px 20px;
+}
+
+.hero h1{
+  font-size:36px;
+  margin:0 0 10px;
+}
+
+.hero p{
+  color:var(--muted);
+  max-width:800px;
+}
+
+/* GRID LAYOUT */
+.main{
+  max-width:1200px;
+  margin:auto;
+  padding:20px;
+  display:grid;
+  grid-template-columns:3fr 1fr;
+  gap:30px;
+}
+
+/* NEWS GRID */
+.news-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.news-card{
+  background:var(--card);
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:0 2px 6px rgba(0,0,0,0.08);
+  transition:.2s;
+}
+
+.news-card:hover{ transform:translateY(-4px); }
+
+.news-card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+}
+
+.news-card h3{
+  padding:12px;
+  margin:0;
+  font-size:18px;
+}
+
+/* SIDEBAR */
+.sidebar{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.box{
+  background:white;
+  border-radius:8px;
+  padding:15px;
+  border:1px solid var(--border);
+}
+
+.box h2{
+  margin-top:0;
+  font-size:20px;
+}
+
+/* FIELD */
+.field{
+  position:relative;
+  width:100%;
+  height:400px;
+  background:linear-gradient(#1fa34a,#158a3c);
+  border-radius:8px;
+  overflow:hidden;
+}
+
+.player{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  color:white;
+  font-size:12px;
+}
+
+.player img{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:2px solid white;
+}
+
+/* PLAYERS */
+.players-section{
+  margin-top:30px;
+}
+
+.controls{
+  display:flex;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.controls input,
+.controls select{
+  padding:8px;
+  border-radius:5px;
+  border:1px solid var(--border);
+}
+
+.players-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.player-card{
+  background:white;
+  border-radius:8px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition:.2s;
+}
+
+.player-card:hover{ transform:translateY(-4px); }
+
+.player-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.player-info{
+  padding:12px;
+}
+
+.player-name{
+  font-weight:700;
+  color:var(--ge-green);
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal-content{
+  background:white;
+  padding:20px;
+  border-radius:8px;
+  max-width:400px;
+  width:90%;
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:20px;
+}
+
+/* FOOTER */
+footer{
+  margin-top:40px;
+  background:var(--ge-green);
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .main{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Portal Seleça</Portal></div>
+<nav>
+<a href="#">Seleção</a>
+<a href="#">Futebol</a>
+<a href="#">Mercado</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>CBF</h1>
+<p>
+A comissão técnica divulgou os convocados para os próximos amistosos.
+Veja abaixo as principais notícias, a provável escalação e os atletas convocados.
+</p>
+</section>
+
+<section class="main">
+
+<div>
+
+<!-- NEWS -->
+<div class="news-grid">
+
+<div class="news-card">
+<img src="https://th.bing.com/th/id/OIP.oxmz8yv5-mmvA27JiF9JNQHaE7?w=265&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3">
+<h3>Vinicius Jr lidera nova geração da seleção</h3>
+</div>
+
+<div class="news-card">
+<img src="https://th.bing.com/th/id/OIP.ErY5WowWP7_7i2zMYk69cgHaEK?w=320&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3">
+<h3>Rodrygo sofre com lesão e perde copa do mundo</h3>
+</div>
+
+<div class="news-card">
+<img src=https://tse2.mm.bing.net/th/id/OIP.k5C9xnYuYaRfZ-kviJXregHaE8?rs=1&pid=ImgDetMain&o=7&rm=3>
+<h3>Casemiro segue como referência no meio campo</h3>
+</div>
+
+</div>
+
+<!-- PLAYERS -->
+<div class="players-section">
+
+<h2>Jogadores Convocados</h2>
+
+<div class="controls">
+<input id="search" placeholder="Buscar jogador...">
+<select id="positionFilter">
+<option value="todos">Todas posições</option>
+<option value="Goleiro">Goleiro</option>
+<option value="Zagueiro">Zagueiro</option>
+<option value="Meio">Meio</option>
+</select>
+</div>
+
+<div class="players-grid" id="playersGrid"></div>
+
+</div>
+
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<div class="box">
+<h2>Protagonistas da seleção</h2>
+
+<div class="field">
+
+<div class="player" style="top:90%;left:50%">
+<img src="https://th.bing.com/th/id/OIP.YrXz5UAf_ZBJDsiIfIdjFAHaFZ?w=267&h=195&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3">
+<div>Alisson</div>
+</div>
+
+<div class="player" style="top:70%;left:20%">
+<img src="https://th.bing.com/th/id/OIP.7gD_1bXqk3cmeoOogRShgAHaE_?w=249&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3">
+<div>Marquinhos</div>
+</div>
+
+<div class="player" style="top:70%;left:80%">
+<img src="https://th.bing.com/th/id/OIP.I1lNKP3eoCQlYZSc5P2HggHaEo?w=284&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3">
+<div>Bremer</div>
+</div>
+
+<div class="player" style="top:50%;left:50%">
+<img src="https://tse1.mm.bing.net/th/id/OIP.PKMefcep_rRQl2ls4YaAugHaE7?rs=1&pid=ImgDetMain&o=7&rm=3">
+<div>Casemiro</div>
+</div>
+
+<div class="player" style="top:30%;left:30%">
+<img src="https://th.bing.com/th/id/OIP.AIGsLOdehSOQN5qi9P0guQHaEK?w=322&h=181&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3">
+<div>Vini Jr</div>
+</div>
+
+<div class="player" style="top:30%;left:70%">
+<img src="https://th.bing.com/th/id/OIP.euZlfei5yIHpCQoQZYQz4AHaFN?w=230&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3">
+<div>Estevão</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="box">
+<h2>Opinião do portal</h2>
+<p>
+Acreditamos que temos uma seleção forte, com 
+jogadores que são destaques em seus clubes, 
+esperamos que possam repetir o ótimo desempenho.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content" id="modalContent"></div>
+</div>
+
+<footer>
+Projeto de Portfólio Dev • HTML • CSS • JavaScript
+</footer>
+
+<script>
+
+const players = [
+
+{name:"Alisson",pos:"Goleiro",age:33,club:"Liverphttpsool",foot:"Direita",
+img:"https://th.bing.com/th/id/OIP.YrXz5UAf_ZBJDsiIfIdjFAHaFZ?w=267&h=195&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"},
+
+{name:"Ederson",pos:"Goleiro",age:32,club:"Manchester City",foot:"Esquerda",
+img:"https://th.bing.com/th/id/OIP.6O2VB0A7KEyEoBMGUhEzowAAAA?w=185&h=185&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"},
+
+{name:"Marquinhos",pos:"Zagueiro",age:31,club:"PSG",foot:"Direita",
+img:"https://th.bing.com/th/id/OIP.7gD_1bXqk3cmeoOogRShgAHaE_?w=249&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"},
+
+{name:"Bremer",pos:"Zagueiro",age:29,club:"Juventus",foot:"Direita",
+img:"https://th.bing.com/th/id/OIP.I1lNKP3eoCQlYZSc5P2HggHaEo?w=294&h=183&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"},
+
+{name:"Casemiro",pos:"Volante",age:34,club:"Manchester United",foot:"Direita",
+img:"https://tse1.mm.bing.net/th/id/OIP.PKMefcep_rRQl2ls4YaAugHaE7?rs=1&pid=ImgDetMain&o=7&rm=3"},
+
+{name:"Bruno Guimarães",pos:"Meio",age:28,club:"Newcastle",foot:"Direita",
+img:"https://th.bing.com/th/id/OIP.uqKlzH8lluAcQcGNlsEGWAHaEL?w=307&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"},
+
+{name:"Vinicius Jr",pos:"Atacante",age:25,club:"Real Madrid",foot:"Direita",
+img:"https://th.bing.com/th/id/OIP.AIGsLOdehSOQN5qi9P0guQHaEK?w=322&h=181&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"},
+
+{name:"Estevão",pos:"Atacante",age:18,club:"Chelsea",foot:"Esquerda",
+img:"https://th.bing.com/th/id/OIP.euZlfei5yIHpCQoQZYQz4AHaFN?w=230&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"}
+
+]
+
+const grid = document.getElementById("playersGrid")
+
+function render(list){
+grid.innerHTML=""
+
+list.forEach(p=>{
+
+const card=document.createElement("div")
+card.className="player-card"
+
+card.innerHTML=`
+<img src="${p.img}">
+<div class="player-info">
+<div class="player-name">${p.name}</div>
+<div>${p.pos}</div>
+</div>
+`
+
+card.onclick=()=>openModal(p)
+
+grid.appendChild(card)
+
+})
+}
+
+render(players)
+
+const search=document.getElementById("search")
+const filter=document.getElementById("positionFilter")
+
+function applyFilter(){
+
+let s=search.value.toLowerCase()
+let f=filter.value
+
+let list=players.filter(p=>{
+
+let matchName=p.name.toLowerCase().includes(s)
+let matchPos=f==="todos"||p.pos===f
+
+return matchName && matchPos
+
+})
+
+render(list)
+}
+
+search.oninput=applyFilter
+filter.onchange=applyFilter
+
+function openModal(p){
+
+const modal=document.getElementById("modal")
+const content=document.getElementById("modalContent")
+
+content.innerHTML=`
+
+<span class="close" onclick="closeModal()">✖</span>
+
+<h2>${p.name}</h2>
+
+<img src="${p.img}" style="width:100%;border-radius:6px">
+
+<p><b>Posição:</b> ${p.pos}</p>
+<p><b>Idade:</b> ${p.age}</p>
+<p><b>Clube:</b> ${p.club}</p>
+<p><b>Perna boa:</b> ${p.foot}</p>
+
+`
+
+modal.style.display="flex"
+
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none"
+}
+
+</script>
+
+</body>
+</html>
